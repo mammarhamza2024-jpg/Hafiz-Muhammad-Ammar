@@ -1,0 +1,7 @@
+streamlit
+groq
+pandas
+pypdf
+python-dotenv
+rapidfuzz
+google-genai
