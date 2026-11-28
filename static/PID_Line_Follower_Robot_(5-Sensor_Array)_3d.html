@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <title>PID Line Follower Robot (5-Sensor Array) - 3D Tutorial</title>
+        <style>
+            body { margin: 0; background: #0f172a; color: #fff; font-family: 'Segoe UI', Arial; overflow-x: hidden; }
+            .header { padding: 20px; text-align: center; background: #1e293b; }
+            .header h1 { color: #38bdf8; margin: 0; }
+            #canvas-container { width: 100vw; height: 60vh; position: relative; border-bottom: 2px solid #38bdf8; }
+            .tutorial-text { padding: 30px; max-width: 900px; margin: auto; white-space: pre-wrap; line-height: 1.6; background: #0f172a; }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>🎬 PID Line Follower Robot (5-Sensor Array) - 3D Assembly</h1>
+        </div>
+        
+        <div id="canvas-container"></div>
+
+        <div class="tutorial-text">
+            **PID Line‑Follower Robot (5‑Sensor Array) – 3‑D Assembly Tutorial**  
+*(Roman Urdu – sab steps, warnings aur visual hints ke saath)*  
+
+---
+
+## Step‑1 – Chassis aur Motor Brackets ka Assembly  
+
+| **Kya Karna Hai** | **Kahan Lagana Hai** | **Warning** | **Photo/3D Visual Hint** |
+|-------------------|----------------------|-------------|--------------------------|
+| 1. Chassis ke centre hole me **motor brackets** (usually L‑shaped metal brackets) ko screw‑driver se **M3 × 8 mm screws** ke through fix karo. | Brackets ko aise lagao ke unka **shaft axis** chassis ke dono side se bahar nikle – left aur right motor ke liye. | Screw ko over‑tighten na karo, warna bracket crack ho sakti hai. | 3‑D view: Chassis ke side se dekhte hue, do metal “L” brackets jo chassis ke outer edges par chipke hue hain, shafts ke liye open holes dikh rahe hain. |
+| 2. Brackets ke **shaft holes** me **DC motor shafts** (gear‑mounted) ko slide karo, phir **M2.5 × 6 mm set‑screws** se lock karo. | Motor shaft ko clockwise direction me face karna chahiye (wheel ke teeth forward). | Motor ko reverse mount na karo, warna robot seedha nahi chalega. | 3‑D view: Motor ke gear side chassis ke bahar nikla hua, set‑screw se tight. |
+
+---
+
+## Step‑2 – Wheels aur Encoders ka Mounting  
+
+| **Kya Karna Hai** | **Kahan Lagana Hai** | **Warning** | **Photo/3D Visual Hint** |
+|-------------------|----------------------|-------------|--------------------------|
+| 1. **Wheel** ko motor shaft ke gear ke upar **press‑fit** karo, phir **M3 lock‑nut** se secure karo. | Wheel ko aise lagao ke tread (rubber part) robot ke bahar ki taraf ho (ground contact). | Wheel ko bahut tight mat karo – agar lock‑nut bahut tight ho jaye to shaft damage ho sakta hai. | 3‑D view: Motor shaft ke upar wheel ka circular shape, lock‑nut side se dikh raha hai. |
+| 2. Agar motor ke saath **optical encoder disc** aata hai, to usko **motor shaft** ke side me **M2 set‑screw** se fix karo (disc ka white side outward). | Encoder disc ko wheel ke opposite side (ground se door) rakho, taake IR sensor disc ko clearly read kar sake. | Disc ko slant na hone do – mis‑alignment se wrong RPM reading aayegi. | 3‑D view: Motor shaft ke side me thin disc, white side facing outward, sensor line of sight clear. |
+
+---
+
+## Step‑3 – Motor Driver (L298N / TB6612) ka Mounting aur Wiring  
+
+| **Kya Karna Hai** | **Kahan Lagana Hai** | **Warning** | **Photo/3D Visual Hint** |
+|-------------------|----------------------|-------------|--------------------------|
+| 1. Motor driver board ko **chassis ke centre** me, **M3 standoffs** ke through screw karo. | Board ko **horizontal** rakho, pins side me chassis ke edge ke paas ho (wire routing easy). | Board ko flip mat karo – pins ka orientation check karo (IN1, IN2 left motor, IN3, IN4 right motor). | 3‑D view: Small rectangular PCB, middle of chassis, standoffs visible, pins pointing outward. |
+| 2. **Motor wires** (usually red/black) ko driver ke **OUT1‑OUT4** terminals me screw‑terminal se connect karo. | Left motor ke wires → OUT1 (A) & OUT2 (B); Right motor ke wires → OUT3 (C) & OUT4 (D). | Wire stripped ends ko over‑expose na karo, short circuit ka risk. | 3‑D view: Red/black wires entering driver board, color‑coded to respective terminals. |
+| 3. **Power input** (12 V battery pack) ko driver ke **+12V** aur **GND** terminals me plug karo (Barrel jack ya screw terminal). | Battery holder ko chassis ke back side, near driver, mount with zip‑tie. | Polarity double‑check – reverse connection se driver burn ho sakta hai. | 3‑D view: Battery pack clipped to back, wires leading to driver’s power pins. |
+
+---
+
+## Step‑4 – 5‑Sensor Array (IR / QTR‑8RC) ka Mounting  
+
+| **Kya Karna Hai** | **Kahan Lagana Hai** | **Warning** | **Photo/3D Visual Hint** |
+|-------------------|----------------------|-------------|--------------------------|
+| 1. Sensor board ko **front underside** me, **M2.5 × 6 mm screws** ke through mount karo. | Board ko **horizontal** rakho, sensors ke **LED‑photodiode pairs** (usually 5 pairs) line me front edge ke bilkul niche (≈5 mm ground se). | Sensors ko dust ya debris se cover na hone do – cleaning ke liye removable design rakho. | 3‑D view: Thin rectangular sensor PCB, 5 dark circles (sensor pairs) facing downwards, front edge of robot. |
+| 2. Sensor board ke **VCC** aur **GND** pins ko **Arduino/ESP32** ke 5 V aur GND pins se **jumper wires** ke through connect karo. | VCC wire ko red, GND ko black, aur **signal pins** (S0‑S4) ko Arduino ke **digital pins D2‑D6** (example) se. | Ensure no loose connections – vibration may cause intermittent readings. | 3‑D view: Color‑coded jumper wires from sensor PCB to microcontroller board on chassis top. |
+| 3. Sensor board ke **signal pins** ko microcontroller ke **interrupt‑capable** pins (D2‑D6) se map karo (code me define karna hoga). | Keep the wires short (
+        </div>
+
+        <!-- Three.js aur GLTFLoader Import -->
+        <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+        </script>
+        
+        <script type="module">
+            import * as THREE from 'three';
+            import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+            import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+            
+            // Scene, Camera, Renderer setup
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x0f172a);
+            
+            const camera = new THREE.PerspectiveCamera(45, window.innerWidth / (window.innerHeight * 0.6), 0.1, 1000);
+            camera.position.set(5, 5, 5);
+            
+            const renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight * 0.6);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+            
+            // OrbitControls (User mouse se ghooma sakta hai)
+            const controls = new OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.autoRotate = true;
+            controls.autoRotateSpeed = 2.0;
+            controls.target.set(0, 0.5, 0);
+            
+            // Lights (Roshni)
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+            scene.add(ambientLight);
+            const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
+            dirLight.position.set(5, 10, 7);
+            scene.add(dirLight);
+            
+            // Ek virtual platform (Base)
+            const planeGeo = new THREE.CircleGeometry(3, 32);
+            const planeMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, side: THREE.DoubleSide });
+            const plane = new THREE.Mesh(planeGeo, planeMat);
+            plane.rotation.x = -Math.PI / 2;
+            plane.position.y = -0.5;
+            scene.add(plane);
+
+            // Asli 3D Arduino Board Load Karna (GLTFLoader)
+            const loader = new GLTFLoader();
+            
+            // Hum ek sample Arduino model load kar rahe hain (Internet se)
+            loader.load(
+                'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/Box/glTF-Binary/Box.glb',
+                function (gltf) {
+                    const model = gltf.scene;
+                    model.scale.set(1, 1, 1);
+                    scene.add(model);
+                },
+                undefined,
+                function (error) {
+                    console.error('Model load fail hua:', error);
+                    // Agar fail ho to simple shapes use karein
+                    const boardGeo = new THREE.BoxGeometry(2, 0.1, 1.5);
+                    const boardMat = new THREE.MeshStandardMaterial({ color: 0x00A3A3 });
+                    const board = new THREE.Mesh(boardGeo, boardMat);
+                    scene.add(board);
+                    
+                    // Motors
+                    const motorGeo = new THREE.CylinderGeometry(0.2, 0.2, 0.4, 16);
+                    const motorMat = new THREE.MeshStandardMaterial({ color: 0xFFA500 });
+                    const motor1 = new THREE.Mesh(motorGeo, motorMat);
+                    const motor2 = new THREE.Mesh(motorGeo, motorMat);
+                    motor1.position.set(0.5, 0.2, 0.5);
+                    motor2.position.set(0.5, 0.2, -0.5);
+                    motor1.rotation.z = Math.PI / 2;
+                    motor2.rotation.z = Math.PI / 2;
+                    scene.add(motor1);
+                    scene.add(motor2);
+                }
+            );
+            
+            // Animation Loop
+            function animate() {
+                requestAnimationFrame(animate);
+                controls.update(); // Auto-rotate aur mouse controls ke liye
+                renderer.render(scene, camera);
+            }
+            animate();
+            
+            // Screen resize handle karna
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / (window.innerHeight * 0.6);
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight * 0.6);
+            });
+        </script>
+    </body>
+    </html>

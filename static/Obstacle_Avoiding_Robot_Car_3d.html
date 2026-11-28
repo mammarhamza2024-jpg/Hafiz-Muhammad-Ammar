@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Obstacle Avoiding Robot Car - 3D Tutorial</title>
+        <style>
+            body { margin: 0; background: #0f172a; color: #fff; font-family: 'Segoe UI', Arial; overflow-x: hidden; }
+            .header { padding: 20px; text-align: center; background: #1e293b; }
+            .header h1 { color: #38bdf8; margin: 0; }
+            #canvas-container { width: 100vw; height: 60vh; position: relative; border-bottom: 2px solid #38bdf8; }
+            .tutorial-text { padding: 30px; max-width: 900px; margin: auto; white-space: pre-wrap; line-height: 1.6; background: #0f172a; }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>🎬 Obstacle Avoiding Robot Car - 3D Assembly</h1>
+        </div>
+        
+        <div id="canvas-container"></div>
+
+        <div class="tutorial-text">
+            **Project:** Obstacle Avoiding Robot Car  
+**Components (Roman Urdu):**  
+
+- Chassis (metal/ plastic)  
+- 2 × DC Gear Motors (12 V)  
+- 2 × Wheels (matching motor shaft)  
+- 1 × Caster Wheel (balancing)  
+- Arduino Uno (or Nano)  
+- L298N Motor Driver Board  
+- HC‑SR04 Ultrasonic Sensor  
+- 7.4 V Li‑Po Battery Pack (or 4×AA) + Battery holder  
+- Jumper wires (male‑male, male‑female)  
+- Small breadboard (optional)  
+- Screws, nuts, M3‑5 mm spacers, double‑sided tape  
+
+---
+
+## 3‑D Assembly Tutorial (Roman Urdu)
+
+> **Har step me 4 parts likhe gaye hain:**  
+> 1️⃣ **Kya karna hai** – kaam ka short description  
+> 2️⃣ **Kahan lagana hai** – position/orientation ke details  
+> 3️⃣ **Warning** – safety ya mistake se bachne ke liye tip  
+> 4️⃣ **Photo/3D me kya dikhega** – visual cue (aap apni CAD/3‑D viewer me dekh sakte hain)
+
+---
+
+### Step 1 – Chassis ka Base Frame Assemble karo
+| Part | Details |
+|------|---------|
+| **1️⃣ Kya karna hai** | Chassis ke 4 corner brackets ko M3 screws aur nuts se jod kar rectangular base banaye. |
+| **2️⃣ Kahan lagana hai** | Brackets ko chassis ke outer edges par, 90° angle par mount karein – dono side‑walls ke beech 30 mm gap rahe. |
+| **⚠️ Warning** | Screws ko bahut tight na karein, warna chassis crack ho sakta hai. Screw ko half‑turn se start karein. |
+| **🖼️ Visual Hint** | 3‑D view me aapko ek flat rectangular plate ke 4 corners par “L” shape brackets dikhai denge, jo ek dusre se perpendicular hain. |
+
+---
+
+### Step 2 – DC Motors ko Mount karo
+| Part | Details |
+|------|---------|
+| **1️⃣ Kya karna hai** | Motor brackets (M3 × 6 mm screws) ka istemal karte hue 2 DC gear motors ko chassis ke aage‑piche side walls par fix karo. |
+| **2️⃣ Kahan lagana hai** | Left motor ko chassis ke left side wall ke centre me, right motor ko right side wall ke centre me, dono shafts chassis ke longitudinal axis ke parallel ho. |
+| **⚠️ Warning** | Motor shaft ko wheel ke sath align karna zaroori hai – agar shaft off‑center ho, wheel wobble karega. |
+| **🖼️ Visual Hint** | 3‑D model me dono motors ke bodies chassis ke dono sides par “U” shaped brackets ke andar snugly fit dikhai denge, shafts bahar ki taraf point kar rahe honge. |
+
+---
+
+### Step 3 – Wheels aur Caster Wheel Lagao
+| Part | Details |
+|------|---------|
+| **1️⃣ Kya karna hai** | Wheels ko motor shafts par press‑fit ya set‑screw se secure karo. Caster wheel ko chassis ke rear‑center me mount karo. |
+| **2️⃣ Kahan lagana hai** | Left wheel ko left motor shaft par, right wheel ko right motor shaft par, aur caster wheel ko rear side wall ke beech, 15 mm above ground level. |
+| **⚠️ Warning** | Wheels ko over‑tighten na karein – motor shaft rotate karna chahiye. Caster wheel ke bearing ko dust‑free rakhein. |
+| **🖼️ Visual Hint** | 3‑D view me aapko dono side wheels circular discs ke roop me motor shafts ke upar dikhai denge, aur centre me ek chhota swivel caster wheel nazar aayega. |
+
+---
+
+### Step 4 – L298N Motor Driver Board Mount karo
+| Part | Details |
+|------|---------|
+| **1️⃣ Kya karna hai** | Motor driver board ko chassis ke middle‑top area me double‑sided tape ya M3 standoffs se fix karo. |
+| **2️⃣ Kahan lagana hai** | Board ka “+12 V” terminal aage ki taraf (front) face kare, aur “OUT1/OUT2” pins motor shafts ki taraf point karen (left motor ke liye OUT1, right ke liye OUT2). |
+| **⚠️ Warning** | Board ko aise mount karein ke heat‑sink ke liye enough ventilation ho – board ko directly metal chassis ke against nahi chipkayein. |
+| **🖼️ Visual Hint** | 3‑D model me L298N board rectangular shape me chassis ke upar chipka hua dikhai dega, uske pins side‑walls ki taraf point kar rahe honge. |
+
+---
+
+### Step 5 – Arduino Uno (or Nano) aur Breadboard Install karo
+| Part | Details |
+|------|---------|
+| **1️⃣ Kya karna hai** | Arduino board ko chassis ke centre‑bottom me screw‑mount ya double‑sided tape se lagayein. Agar breadboard use kar rahe hain to usko Arduino ke side me mount karein. |
+| **2️⃣ Kahan lagana hai** | Arduino ka USB port aage ki taraf (front) face kare
+        </div>
+
+        <!-- Three.js aur GLTFLoader Import -->
+        <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+        </script>
+        
+        <script type="module">
+            import * as THREE from 'three';
+            import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+            import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+            
+            // Scene, Camera, Renderer setup
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x0f172a);
+            
+            const camera = new THREE.PerspectiveCamera(45, window.innerWidth / (window.innerHeight * 0.6), 0.1, 1000);
+            camera.position.set(5, 5, 5);
+            
+            const renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight * 0.6);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+            
+            // OrbitControls (User mouse se ghooma sakta hai)
+            const controls = new OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.autoRotate = true;
+            controls.autoRotateSpeed = 2.0;
+            controls.target.set(0, 0.5, 0);
+            
+            // Lights (Roshni)
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+            scene.add(ambientLight);
+            const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
+            dirLight.position.set(5, 10, 7);
+            scene.add(dirLight);
+            
+            // Ek virtual platform (Base)
+            const planeGeo = new THREE.CircleGeometry(3, 32);
+            const planeMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, side: THREE.DoubleSide });
+            const plane = new THREE.Mesh(planeGeo, planeMat);
+            plane.rotation.x = -Math.PI / 2;
+            plane.position.y = -0.5;
+            scene.add(plane);
+
+            // Asli 3D Arduino Board Load Karna (GLTFLoader)
+            const loader = new GLTFLoader();
+            
+            // Hum ek sample Arduino model load kar rahe hain (Internet se)
+            loader.load(
+                'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/Box/glTF-Binary/Box.glb',
+                function (gltf) {
+                    const model = gltf.scene;
+                    model.scale.set(1, 1, 1);
+                    scene.add(model);
+                },
+                undefined,
+                function (error) {
+                    console.error('Model load fail hua:', error);
+                    // Agar fail ho to simple shapes use karein
+                    const boardGeo = new THREE.BoxGeometry(2, 0.1, 1.5);
+                    const boardMat = new THREE.MeshStandardMaterial({ color: 0x00A3A3 });
+                    const board = new THREE.Mesh(boardGeo, boardMat);
+                    scene.add(board);
+                    
+                    // Motors
+                    const motorGeo = new THREE.CylinderGeometry(0.2, 0.2, 0.4, 16);
+                    const motorMat = new THREE.MeshStandardMaterial({ color: 0xFFA500 });
+                    const motor1 = new THREE.Mesh(motorGeo, motorMat);
+                    const motor2 = new THREE.Mesh(motorGeo, motorMat);
+                    motor1.position.set(0.5, 0.2, 0.5);
+                    motor2.position.set(0.5, 0.2, -0.5);
+                    motor1.rotation.z = Math.PI / 2;
+                    motor2.rotation.z = Math.PI / 2;
+                    scene.add(motor1);
+                    scene.add(motor2);
+                }
+            );
+            
+            // Animation Loop
+            function animate() {
+                requestAnimationFrame(animate);
+                controls.update(); // Auto-rotate aur mouse controls ke liye
+                renderer.render(scene, camera);
+            }
+            animate();
+            
+            // Screen resize handle karna
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / (window.innerHeight * 0.6);
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight * 0.6);
+            });
+        </script>
+    </body>
+    </html>

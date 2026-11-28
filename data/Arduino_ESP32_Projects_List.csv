@@ -1,0 +1,35 @@
+﻿ID,Part,Project,Board,Level,Components,Libraries,Page
+A1,Part 1 - Arduino,Traffic Light Controller,Arduino UNO,,"Arduino UNO, 3 LEDs (R/Y/G), 3 x 220 ohm resistor, Breadboard + jumper wires",None,5
+A2,Part 1 - Arduino,Ultrasonic Distance Meter with LCD,Arduino UNO,,"Arduino UNO, HC-SR04, 16x2 LCD with I2C, Jumper wires",LiquidCrystal_I2C,6
+A3,Part 1 - Arduino,Temperature & Humidity Monitor (DHT11),Arduino UNO,,"Arduino UNO, DHT11 (3-pin module), 16x2 LCD with I2C, Jumper wires",DHT sensor library; Adafruit Unified Sensor; LiquidCrystal_I2C,7
+A4,Part 1 - Arduino,Servo Control with Potentiometer,Arduino UNO,,"Arduino UNO, SG90/MG90S servo, 10k potentiometer, Jumper wires",Servo,8
+A5,Part 1 - Arduino,Obstacle Avoiding Robot Car,Arduino UNO,,"Arduino UNO, L298N, 2 x BO/DC motors + chassis, HC-SR04, SG90 servo, 7.4V-12V battery",Servo,9
+A6,Part 1 - Arduino,Bluetooth Controlled Car (HC-05),Arduino UNO,,"Arduino UNO, HC-05, L298N, 2 x DC motors + chassis, 1k + 2k resistor, 7.4V-12V battery",SoftwareSerial,11
+A7,Part 1 - Arduino,RFID Door Lock (RC522 + Servo),Arduino UNO,,"Arduino UNO, RC522 + card/tag, SG90 servo, Jumper wires",MFRC522,12
+A8,Part 1 - Arduino,Automatic Plant Watering System,Arduino UNO,,"Arduino UNO, Soil moisture sensor, 1-ch 5V relay, Mini water pump + pipe, Pump power supply",None,13
+A9,Part 1 - Arduino,Gas Leakage Alarm (MQ-2),Arduino UNO,,"Arduino UNO, MQ-2 module, Buzzer, LED + 220 ohm resistor",None,14
+A10,Part 1 - Arduino,PIR Motion Detector Alarm,Arduino UNO,,"Arduino UNO, HC-SR501 PIR, Buzzer, LED + 220 ohm resistor",None,15
+A11,Part 1 - Arduino,Keypad Password Door Lock,Arduino UNO,,"Arduino UNO, 4x4 keypad, SG90 servo, 16x2 LCD with I2C",Keypad; LiquidCrystal_I2C,16
+A12,Part 1 - Arduino,Line Follower Robot,Arduino UNO,,"Arduino UNO, 2 x IR line sensor, L298N, 2 x DC motors + chassis, Battery 7.4V-12V",None,18
+A13,Part 1 - Arduino,Automatic Street Light (LDR),Arduino UNO,,"Arduino UNO, LDR, 10k resistor, 1-ch relay, Bulb/LED strip",None,19
+E1,Part 2 - ESP32,WiFi LED Control Web Server,ESP32 DevKit V1,,"ESP32, LED + 220 ohm resistor, Jumper wires",WiFi.h; WebServer.h,21
+E2,Part 2 - ESP32,WiFi Weather Station (DHT11 Web Page),ESP32 DevKit V1,,"ESP32, DHT11 module, Jumper wires",DHT sensor library; Adafruit Unified Sensor,22
+E3,Part 2 - ESP32,Bluetooth LED Control (Classic BT),ESP32 DevKit V1,,"ESP32 (original), LED + 220 ohm resistor, Serial Bluetooth Terminal app",BluetoothSerial,23
+E4,Part 2 - ESP32,ESP32-CAM Live Video Streaming,ESP32-CAM,,"ESP32-CAM (AI Thinker), FTDI programmer, 5V supply (500 mA+), Jumper wires",esp_camera,24
+E5,Part 2 - ESP32,Smart Door Lock (RFID + Relay + Buzzer),ESP32 DevKit V1,,"ESP32, RC522 + card/tag, 1-ch relay, 12V solenoid lock + adapter, Buzzer",MFRC522,26
+E6,Part 2 - ESP32,4-Channel WiFi Home Automation,ESP32 DevKit V1,,"ESP32, 4-ch relay module (5V), Appliances",WiFi.h; WebServer.h,28
+E7,Part 2 - ESP32,MQTT Sensor Publisher (IoT),ESP32 DevKit V1,,"ESP32, DHT11 module, MQTT client app",PubSubClient; DHT sensor library; Adafruit Unified Sensor,30
+E8,Part 2 - ESP32,OLED Internet Clock (NTP),ESP32 DevKit V1,,"ESP32, 0.96 inch SSD1306 OLED (I2C), Jumper wires",Adafruit SSD1306; Adafruit GFX,31
+E9,Part 2 - ESP32,Touch Sensor LED Switch,ESP32 DevKit V1,,"ESP32, LED + 220 ohm resistor, Jumper wire / foil",None,32
+E10,Part 2 - ESP32,Deep Sleep Battery Sensor Node,ESP32 DevKit V1,,"ESP32, DHT11 module, Li-ion battery + regulator (optional)",DHT sensor library; Adafruit Unified Sensor,33
+E11,Part 2 - ESP32,Servo Control with Web Slider,ESP32 DevKit V1,,"ESP32, SG90/MG90S servo, External 5V supply",ESP32Servo,34
+E12,Part 2 - ESP32,PIR Motion Alarm with Web Status,ESP32 DevKit V1,,"ESP32, HC-SR501 PIR, Buzzer",WiFi.h; WebServer.h,35
+E13,Part 2 - ESP32,Ultrasonic Distance Meter on OLED,ESP32 DevKit V1,,"ESP32, HC-SR04, SSD1306 OLED, 1k + 2k resistor",Adafruit SSD1306; Adafruit GFX,36
+E14,Part 2 - ESP32,WiFi Robot Car (Phone Controlled),ESP32 DevKit V1,,"ESP32, L298N, 2 x DC motors + chassis, 7.4V-12V battery",WiFi.h; WebServer.h,37
+R1,Part 3 - Advanced Robotics,PID Line Follower Robot (5-Sensor Array),Arduino UNO,Advanced,"Arduino UNO, 5-channel analog IR (TCRT5000) sensor array, L298N motor driver (ya TB6612FNG), 2 x BO gear motor (200-300 RPM) + chassis + wheels, push button, 7.4V (2S Li-ion) battery, jumper wires.",Koi library nahi chahiye.,41
+R2,Part 3 - Advanced Robotics,Multi-Mode Obstacle Avoiding + Bluetooth Car,Arduino UNO,Advanced,"Arduino UNO, L298N driver, 2 x DC gear motor + chassis, HC-SR04, SG90 servo, HC-05 Bluetooth, buzzer, 1k + 2k resistor, 7.4V-12V battery, jumper wires.","Servo, SoftwareSerial (dono built-in). Phone app: Arduino Bluetooth RC Car ya Serial Bluetooth Terminal.",44
+R3,Part 3 - Advanced Robotics,ESP-NOW Joystick RC Car (Router ke bina),2 x ESP32,Advanced,"2 x ESP32 DevKit V1, analog joystick module, L298N driver, 2 x DC motor + chassis, buzzer, 7.4V-12V battery (car), power bank / USB (remote), jumper wires.","WiFi.h, esp_now.h (ESP32 core ke saath aati hain).",47
+R4,Part 3 - Advanced Robotics,GPS Waypoint Navigation Rover,ESP32 DevKit,Expert,"ESP32 DevKit V1, NEO-6M GPS module (antenna ke saath), QMC5883L compass (GY-271), L298N driver, 2-4 x DC motor + chassis, buzzer, 7.4V-12V battery, jumper wires.","TinyGPSPlus (Mikal Hart), QMC5883LCompass (MPrograms) - Library Manager se install karein.",50
+R5,Part 3 - Advanced Robotics,Smart Door Lock with Live Camera,ESP32-CAM,Expert,"ESP32-CAM (AI Thinker), FTDI programmer (ya ESP32-CAM-MB), 1-channel relay module (active-HIGH behtar), 12V solenoid door lock + 12V adapter, 1N4007 diode, push button (doorbell), active buzzer, 5V 2A power supply.","esp_camera, esp_http_server, WiFiClientSecure, HTTPClient (sab ESP32 core me built-in). Board: AI Thinker ESP32-CAM.",54
+R6,Part 3 - Advanced Robotics,WiFi FPV Camera Rover (Live Video + Control),ESP32-CAM,Advanced,"ESP32-CAM (AI Thinker), FTDI programmer, L298N driver, 2 x DC motor + chassis, 7.4V battery, 3 x 10k pull-down resistor (optional), jumper wires.","esp_camera, esp_http_server (ESP32 core me built-in). Board: AI Thinker ESP32-CAM.",59
+R7,Part 3 - Advanced Robotics,4-DOF Robotic Arm with Record & Playback,ESP32 DevKit,Expert,"ESP32 DevKit V1, 4 x servo (MG90S / MG996R) + arm kit, alag 5V 3A supply, 1000 uF capacitor, jumper wires.",ESP32Servo (Kevin Harrington / John K. Bennett) - Library Manager se install karein.,62
