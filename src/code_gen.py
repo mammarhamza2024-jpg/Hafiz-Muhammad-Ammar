@@ -1,10 +1,30 @@
-"""Code Generator: Groq se complete project generate karwao (100% Free)"""
+"""Code Generator: Groq (Free) se complete project generate karwao"""
 import os
+import streamlit as st
 from groq import Groq
 from .loader import get_project_context
 
-# Groq Client setup
-client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
+# --- API KEY FIX ---
+# Pehle Streamlit Secrets se key uthao (agar cloud par hain to)
+try:
+    if "GROQ_API_KEY" in st.secrets:
+        os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
+except Exception:
+    pass
+
+# Phir key check karo aur client banao
+api_key = os.environ.get("GROQ_API_KEY")
+if not api_key:
+    # Agar local PC par chal rahe hain, to .env se key load karo
+    from dotenv import load_dotenv
+    load_dotenv()
+    api_key = os.environ.get("GROQ_API_KEY")
+
+if not api_key:
+    # Agar phir bhi na mile to error do
+    raise ValueError("❌ GROQ_API_KEY missing! .env ya Streamlit Secrets check karein.")
+
+client = Groq(api_key=api_key)
 
 CODE_PROMPT = """Tum ek expert robotics engineer ho. Project: "{project}"
 Board: {board} | Components: {components} | Libraries: {libraries}
@@ -37,12 +57,11 @@ def generate_full_project(project_name: str) -> dict:
         pdf_details=ctx["pdf_details"][:3000],
     )
 
-    print(f"⏳ Groq (GPT-OSS) se code generate ho raha hai...")
+    print(f"⏳ Groq se code generate ho raha hai...")
     
     try:
-        # Groq API Call (Naya Free Model)
         response = client.chat.completions.create(
-            model="openai/gpt-oss-120b", # <-- Yahan naya model laga diya hai
+            model="openai/gpt-oss-120b",
             messages=[
                 {"role": "system", "content": "You are an expert robotics engineer."},
                 {"role": "user", "content": prompt}
@@ -51,7 +70,7 @@ def generate_full_project(project_name: str) -> dict:
             max_tokens=3000,
         )
         
-        print(f"✅ Success! Groq ne code generate kar diya.")
+        print(f"✅ Success! Code generate ho gaya.")
         
         return {
             "success": True,
