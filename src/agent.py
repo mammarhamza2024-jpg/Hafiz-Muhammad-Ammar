@@ -1,6 +1,5 @@
 """Agent: Projects + General Chat (Hybrid AI with Auto-Language)"""
 from .code_gen import client, CODE_PROMPT
-from .diagram import make_pin_diagram, parse_connections_from_ai
 from .tutorial import generate_3d_tutorial, make_3d_viewer_html
 from .loader import get_project_context
 
