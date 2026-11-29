@@ -5,34 +5,37 @@ from groq import Groq
 from .loader import get_project_context
 
 # --- API KEY FIX ---
-# Pehle Streamlit Secrets se key uthao (agar cloud par hain to)
 try:
     if "GROQ_API_KEY" in st.secrets:
         os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
 except Exception:
     pass
 
-# Phir key check karo aur client banao
 api_key = os.environ.get("GROQ_API_KEY")
 if not api_key:
-    # Agar local PC par chal rahe hain, to .env se key load karo
     from dotenv import load_dotenv
     load_dotenv()
     api_key = os.environ.get("GROQ_API_KEY")
 
 if not api_key:
-    # Agar phir bhi na mile to error do
     raise ValueError("❌ GROQ_API_KEY missing! .env ya Streamlit Secrets check karein.")
 
 client = Groq(api_key=api_key)
 
-CODE_PROMPT = """Tum ek expert robotics engineer ho. Project: "{project}"
+# --- STRICT PROMPT ---
+CODE_PROMPT = """Tum ek expert robotics engineer ho. User ne ye project maanga hai: "{project}"
 Board: {board} | Components: {components} | Libraries: {libraries}
+
+**ZAROORI HIDAYAT (STRICT RULES):**
+1. User ne jo bhi likha hai, usko ek **ROBOTICS PROJECT** hi samjho. 
+2. Agar "LFR" likha hai to iska matlab **Line Following Robot** hai. Isko kabhi bhi Linear Fractional Representation mat samjhna.
+3. **Sirf Project ka Code, Components, Pin Connections, aur Troubleshooting do.** Koi theory, maths, ya advanced control system ki baatein mat likho.
+4. Code me Roman Urdu comments zaroor likhein.
 
 PDF se extra details:
 {pdf_details}
 
-Ye 5 cheezein do (Roman Urdu comments me):
+Ye 5 cheezein do (Roman Urdu me):
 
 ## 1. COMPONENTS (table: Item | Qty | Price PKR)
 ## 2. PIN CONNECTIONS (table: Board Pin | Component | Wire Color)
@@ -63,7 +66,7 @@ def generate_full_project(project_name: str) -> dict:
         response = client.chat.completions.create(
             model="openai/gpt-oss-120b",
             messages=[
-                {"role": "system", "content": "You are an expert robotics engineer."},
+                {"role": "system", "content": "You are an expert robotics engineer. You only provide robotics project code and components. You NEVER write theoretical math or control theory unless specifically asked. 'LFR' always means Line Following Robot."},
                 {"role": "user", "content": prompt}
             ],
             temperature=0.3,
