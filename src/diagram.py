@@ -1,5 +1,4 @@
 """Diagram Generator: Graphviz se connection diagram banata hai"""
-import graphviz
 import re
 from .config import DIAGRAM_DIR
 
